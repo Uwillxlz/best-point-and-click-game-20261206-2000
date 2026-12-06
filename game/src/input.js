@@ -1,52 +1,41 @@
-// Keyboard and pointer input. Held keys give a steering direction; one-shot presses (start or
-// restart, pause) are queued as bit flags and taken once by the loop, so a press between two
-// frames is never lost and never counted twice.
+// Pointer input for a point-and-click game: clicks are queued once and taken by the loop, so
+// a click between two frames is never lost or counted twice; hover is tracked live so the
+// renderer can glow the hotspot under the cursor and the page can show a pointer hand.
+import { FIELD } from './config.js';
 
-export const ACTION_CONFIRM = 1;
-export const ACTION_PAUSE = 2;
+export function createInput(canvas, view) {
+  let clicks = [];
+  let hover = { x: -1, y: -1, inside: false };
 
-const LEFT = new Set(['ArrowLeft', 'KeyA']);
-const RIGHT = new Set(['ArrowRight', 'KeyD']);
-const CONFIRM = new Set(['Space', 'Enter']);
-const PAUSE = new Set(['KeyP', 'Escape']);
+  function toLogical(event) {
+    // view is in CSS pixels (the renderer's scale and offsets); client coords are CSS pixels too.
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: (event.clientX - rect.left - view.x) / view.scale,
+      y: (event.clientY - rect.top - view.y) / view.scale,
+    };
+  }
 
-export function createInput(target) {
-  let left = false;
-  let right = false;
-  let actions = 0;
-
-  window.addEventListener('keydown', (event) => {
-    if (LEFT.has(event.code)) left = true;
-    else if (RIGHT.has(event.code)) right = true;
-    else if (CONFIRM.has(event.code)) {
-      if (!event.repeat) actions |= ACTION_CONFIRM;
-    } else if (PAUSE.has(event.code)) {
-      if (!event.repeat) actions |= ACTION_PAUSE;
-    } else return;
-    event.preventDefault();
+  canvas.addEventListener('pointerdown', (event) => {
+    clicks.push(toLogical(event));
   });
-  window.addEventListener('keyup', (event) => {
-    if (LEFT.has(event.code)) left = false;
-    else if (RIGHT.has(event.code)) right = false;
+  canvas.addEventListener('pointermove', (event) => {
+    const p = toLogical(event);
+    hover = { x: p.x, y: p.y, inside: p.x >= 0 && p.x < FIELD.width && p.y >= 0 && p.y < FIELD.height };
   });
-  // A key released while the tab is hidden never sends keyup: let go of everything on blur.
-  window.addEventListener('blur', () => {
-    left = false;
-    right = false;
-  });
-  target.addEventListener('pointerdown', () => {
-    actions |= ACTION_CONFIRM;
+  canvas.addEventListener('pointerleave', () => {
+    hover = { x: -1, y: -1, inside: false };
   });
 
   return {
-    /** -1 for left, 1 for right, 0 for neither or both. */
-    direction() {
-      return (right ? 1 : 0) - (left ? 1 : 0);
+    /** The pointer's logical position, or inside=false when it is off the playfield. */
+    hover() {
+      return hover;
     },
-    /** The one-shot presses since the last call, as ACTION_* flags. */
-    takeActions() {
-      const taken = actions;
-      actions = 0;
+    /** The queued clicks since the last call, each {x, y} in logical coordinates. */
+    takeClicks() {
+      const taken = clicks;
+      clicks = [];
       return taken;
     },
   };
