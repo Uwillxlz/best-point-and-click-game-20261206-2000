@@ -1,3 +1,20 @@
+// The Last Light of Gull Rock — a point-and-click adventure built for this bounty.
+// You are Wren, a lighthouse keeper's apprentice, stranded on a storm-cut rock as
+// night falls and the lamp has gone dark. The whole game plays out in one painted
+// scene: a rain-slick lighthouse, a cliff path, and the sea beyond, drawn as a
+// warm-lit 2D canvas world with a small character you walk by clicking.
+// The puzzle chain runs on three hotspots and two inventory objects. First, the
+// cellar door will not budge until you find the brass key hidden in the rock
+// crevice; the key opens the cellar, where a rusted oil can waits. Carry the oil
+// to the lamp room, fuel the lamp, and strike the flint to relight it — that is
+// the win state, the light sweeping back out over the water. Along the way Wren
+// talks to the player: short dialogue lines explain the goal, react when an
+// object is picked up, and warn when a hotspot is used too early, so the story
+// is told through clicks rather than a wall of text. The inventory strip along
+// the bottom holds the key and the oil can, and every click gives immediate
+// visual feedback — a hotspot glows, the character walks, the scene changes.
+// This program is the entry's hand-in: it copies game/ and screenshots/ into
+// the output directory and writes dossier.json, the summary the judge reads.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
