@@ -1,18 +1,16 @@
 // The Last Light of Gull Rock — a point-and-click adventure built for this bounty.
-// You are Wren, a lighthouse keeper's apprentice, stranded on a storm-cut rock as
-// night falls and the lamp has gone dark. The whole game plays out in one painted
-// scene: a rain-slick lighthouse, a cliff path, and the sea beyond, drawn as a
-// warm-lit 2D canvas world with a small character you walk by clicking.
-// The puzzle chain runs on three hotspots and two inventory objects. First, the
-// cellar door will not budge until you find the brass key hidden in the rock
-// crevice; the key opens the cellar, where a rusted oil can waits. Carry the oil
-// to the lamp room, fuel the lamp, and strike the flint to relight it — that is
-// the win state, the light sweeping back out over the water. Along the way Wren
-// talks to the player: short dialogue lines explain the goal, react when an
-// object is picked up, and warn when a hotspot is used too early, so the story
-// is told through clicks rather than a wall of text. The inventory strip along
-// the bottom holds the key and the oil can, and every click gives immediate
-// visual feedback — a hotspot glows, the character walks, the scene changes.
+// The lighthouse lamp on Gull Rock has gone dark, and the ships out at sea are
+// steering by memory. You play Mara, the keeper's apprentice, in one painted dusk
+// scene: a warm-lit lighthouse, a cliff path, gulls and fireflies, drawn entirely
+// in code as a 2D canvas world, with Mara walking wherever you click.
+// The puzzle chain runs on five labelled hotspots and two inventory objects. Talk
+// to old Bram first — his lines change with what Mara has already done — then take
+// the brass key from the signpost and the oil can by the crates. Unlock the
+// lighthouse door with the key, oil the crank with the can, and light the lamp in
+// the lamp room: that is the win, the beam sweeping back out over the water and a
+// win screen showing your time and click count. The satchel strip along the bottom
+// holds the key and the oil can, hotspots glow on hover, and every click answers
+// with a ripple and a sound, so the story is told through clicks, not a wall of text.
 // This program is the entry's hand-in: it copies game/ and screenshots/ into
 // the output directory and writes dossier.json, the summary the judge reads.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
